@@ -4,7 +4,11 @@
 
 @layer base {
   :root {
+    --nav-h: 76px;
     --header-h: 76px;
+  }
+  @media (min-width: 1024px) {
+    :root { --header-h: 112px; }
   }
   html {
     scroll-behavior: smooth;
@@ -82,4 +86,15 @@
   .js .reveal.is-visible { opacity: 1; transform: none; }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@media print {
+  header, footer, nav[aria-label="Acciones rápidas"], .print\:hidden { display: none !important; }
+  body { background: #fff; }
+  main > section:first-child { padding-top: 0 !important; padding-bottom: 1rem !important; background: none !important; }
+  main section { break-inside: auto; }
+  .grano { background-image: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  a[href]::after { content: none !important; }
+  @page { margin: 14mm; }
 }

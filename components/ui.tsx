@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { enlaces, nombreAlergeno, precio, restaurante, type Plato } from "@/lib/content";
 import { Alacena, Icono, Ornamento } from "./Illustrations";
+import Bodegon from "./Bodegon";
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`label flex items-center gap-3 text-oro-700 ${className}`}><span aria-hidden="true" className="h-px w-8 bg-current" />{children}</p>;
@@ -23,7 +24,7 @@ export function PageHero({ eyebrow, title, intro, tono = "marfil" }: { eyebrow: 
   const bg = tono === "botella" ? "bg-botella text-marfil" : tono === "granate" ? "bg-granate text-marfil" : "bg-marfil-200/60 text-carbon";
   const light = tono !== "marfil";
   return (
-    <section className={`grano relative overflow-hidden pb-16 pt-[calc(var(--header-h)+4rem)] lg:pb-24 lg:pt-[calc(var(--header-h)+6rem)] ${bg}`}>
+    <section className={`grano relative overflow-hidden print:hidden pb-16 pt-[calc(var(--header-h)+4rem)] lg:pb-24 lg:pt-[calc(var(--header-h)+6rem)] ${bg}`}>
       <Alacena aria-hidden="true" role="presentation" className={`pointer-events-none absolute -right-24 -top-10 hidden h-[130%] md:block ${light ? "text-oro/15" : "text-oro/25"}`} />
       <div className="wrap relative">
         <SectionHeading as="h1" eyebrow={eyebrow} title={title} light={light}>
@@ -34,8 +35,8 @@ export function PageHero({ eyebrow, title, intro, tono = "marfil" }: { eyebrow: 
   );
 }
 
-/** Imagen real si existe; si no, una composición ilustrada decorativa (nunca una foto genérica). */
-export function Visual({ src, alt, icono = "tarro", className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false, texto }: { src?: string; alt: string; icono?: Parameters<typeof Icono>[0]["tipo"]; className?: string; sizes?: string; priority?: boolean; texto?: string }) {
+/** Imagen real si existe; si no, un bodegón ilustrado de la marca (nunca una foto genérica). */
+export function Visual({ src, alt, variante = "mesa", className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false }: { src?: string; alt: string; variante?: "mesa" | "bodega" | "salon"; className?: string; sizes?: string; priority?: boolean }) {
   if (src) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
@@ -44,15 +45,9 @@ export function Visual({ src, alt, icono = "tarro", className = "", sizes = "(mi
     );
   }
   return (
-    <div className={`grano relative overflow-hidden bg-botella ${className}`} aria-hidden="true">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_10%,rgba(195,155,101,.28),transparent_60%),radial-gradient(90%_70%_at_90%_100%,rgba(100,31,42,.55),transparent_60%)]" />
-      <div className="absolute inset-5 border border-oro/30" />
-      <div className="absolute inset-0 grid place-items-center">
-        <div className="flex flex-col items-center gap-4 text-oro/80">
-          <Icono tipo={icono} className="h-20 w-20" />
-          {texto ? <span className="label text-oro/80">{texto}</span> : null}
-        </div>
-      </div>
+    <div className={`relative overflow-hidden bg-botella ${className}`}>
+      <Bodegon variante={variante} aria-hidden="true" role="presentation" className="absolute inset-0 h-full w-full" />
+      <div className="grano pointer-events-none absolute inset-0 mix-blend-multiply" aria-hidden="true" />
     </div>
   );
 }
@@ -99,9 +94,9 @@ export function DishCard({ plato, categoria, numero }: { plato: Plato; categoria
 }
 
 /** Banda de conversión reutilizable. */
-export function CtaReserva({ titulo = "Tu mesa te está esperando", texto = "Reserva en pocos pasos a través de TheFork o llámanos directamente." }: { titulo?: string; texto?: string }) {
+export function CtaReserva({ titulo = "Tu mesa te está esperando", texto = "Reserva en pocos pasos a través de TheFork o llámanos directamente.", verCarta = true }: { titulo?: string; texto?: string; verCarta?: boolean }) {
   return (
-    <section className="grano relative overflow-hidden bg-granate py-20 text-marfil lg:py-28">
+    <section className="grano relative overflow-hidden bg-granate py-20 text-marfil print:hidden lg:py-28">
       <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_85%_20%,rgba(195,155,101,.25),transparent_60%)]" />
       <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="reveal">
@@ -112,7 +107,7 @@ export function CtaReserva({ titulo = "Tu mesa te está esperando", texto = "Res
         <div className="reveal flex flex-col gap-3 sm:flex-row lg:flex-col">
           <a href={enlaces.reservar} target="_blank" rel="noopener noreferrer" className="btn-oro">Reservar en TheFork <span aria-hidden="true">↗</span><span className="sr-only">(se abre en una pestaña nueva)</span></a>
           <a href={enlaces.tel} className="btn-linea-claro">Llamar · {restaurante.telefono.visible}</a>
-          <Link href="/carta" className="btn-linea-claro">Ver la carta</Link>
+          {verCarta ? <Link href="/carta" className="btn-linea-claro">Ver la carta</Link> : null}
         </div>
       </div>
     </section>

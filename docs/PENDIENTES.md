@@ -27,7 +27,7 @@ La web está construida para **no mostrar nunca un dato no confirmado como si lo
 
 ## Fotografías
 
-No se han usado fotos de stock haciéndolas pasar por el restaurante. Mientras no haya fotos reales, la web usa ilustraciones propias de la marca (alacena de botica, iconos de línea).
+No se han usado fotos de stock haciéndolas pasar por el restaurante. Mientras no haya fotos reales, la web usa ilustraciones propias de la marca: bodegones a color (mesa, bodega y salón), la alacena de botica e iconos de línea. Al subir una foto real desde el panel, sustituye automáticamente a la ilustración.
 
 Sesión de fotos recomendada (mínimo):
 1. **Portada**: composición de tapas, ibéricos, platos y bebidas (horizontal y vertical 4:5).

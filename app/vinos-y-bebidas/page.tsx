@@ -67,7 +67,7 @@ export default function VinosPage() {
           </div>
 
           <div className="mt-20 grid items-center gap-10 lg:grid-cols-2">
-            <Visual src={imagenes.bodega} alt="Servicio de vino en La Botica de Ale" icono="botella" texto="Detalles de servicio" className="reveal aspect-[4/3] rounded-sm" />
+            <Visual src={imagenes.bodega} alt="Servicio de vino en La Botica de Ale" variante="mesa" className="reveal aspect-[4/3] rounded-sm" />
             <div className="reveal">
               <h2 className="text-4xl font-medium text-carbon sm:text-5xl">Maridar es compartir</h2>
               <p className="mt-5 text-lg leading-relaxed text-carbon-600">Pide consejo en sala: te ayudaremos a elegir una copa que acompañe a las tapas, los ibéricos o los platos de la casa.</p>

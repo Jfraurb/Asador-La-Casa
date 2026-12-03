@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Galeria from "@/components/Galeria";
 import { CtaReserva, JsonLd, PageHero } from "@/components/ui";
-import { Icono, Ornamento } from "@/components/Illustrations";
+import { Ornamento } from "@/components/Illustrations";
+import Bodegon from "@/components/Bodegon";
 import { enlaces, galeria } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -11,7 +12,6 @@ export const metadata = pageMeta({
   path: "/galeria",
 });
 
-const iconos = { Platos: "plato", Tapas: "tarro", Especialidades: "olivo", Vinos: "copa", Interior: "interior", Ambiente: "botella" } as const;
 
 export default function GaleriaPage() {
   return (
@@ -32,14 +32,14 @@ export default function GaleriaPage() {
                   <a href={enlaces.reservar} target="_blank" rel="noopener noreferrer" className="btn-linea">Ver el perfil en TheFork</a>
                 </div>
               </div>
-              <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Categorías de la galería">
-                {galeria.categorias.map((c) => (
-                  <li key={c} className="grano flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-sm bg-botella text-oro">
-                    <Icono tipo={iconos[c as keyof typeof iconos] ?? "plato"} className="h-12 w-12" />
-                    <span className="label text-oro-300">{c}</span>
-                  </li>
+              <div className="mt-14 grid gap-4 sm:grid-cols-3" aria-hidden="true">
+                {(["mesa", "bodega", "salon"] as const).map((v) => (
+                  <div key={v} className="relative aspect-[4/5] overflow-hidden rounded-sm">
+                    <Bodegon variante={v} className="absolute inset-0 h-full w-full" />
+                  </div>
                 ))}
-              </ul>
+              </div>
+              <p className="mt-4 text-center text-sm text-carbon-500">Ilustraciones de la casa. Las fotografías del restaurante se publicarán aquí.</p>
             </div>
           )}
         </div>

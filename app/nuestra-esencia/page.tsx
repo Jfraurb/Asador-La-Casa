@@ -27,7 +27,7 @@ export default function EsenciaPage() {
       <section className="py-24 lg:py-32">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Visual src={imagenes.esencia} alt={`Interior de ${restaurante.nombre}`} icono="interior" className="reveal aspect-[4/5] rounded-t-full lg:sticky lg:top-28" />
+            <Visual src={imagenes.esencia} alt={`Interior de ${restaurante.nombre}`} variante="salon" className="reveal aspect-[4/5] rounded-t-full lg:sticky lg:top-36" />
           </div>
           <div className="prose-botica lg:col-span-7 lg:pt-8">
             <SectionHeading eyebrow="La idea" title={<>Las antiguas boticas guardaban <em className="italic text-granate">fórmulas.</em> Nosotros, sabores.</>} />

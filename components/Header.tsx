@@ -54,7 +54,18 @@ export default function Header() {
         scrolled || open ? "bg-marfil/95 shadow-[0_1px_0_rgba(41,38,33,.08)] backdrop-blur-md" : "bg-marfil/0"
       }`}
     >
-      <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-4">
+      <div className="hidden bg-botella text-[0.8rem] text-marfil/80 lg:block">
+        <div className="wrap flex h-9 items-center justify-between font-detail">
+          <a href={enlaces.comoLlegar} target="_blank" rel="noopener noreferrer" className="hover:text-oro-300">
+            {restaurante.direccion.calle} · {restaurante.direccion.barrio}, {restaurante.direccion.ciudad}
+          </a>
+          <div className="flex items-center gap-6">
+            <span>Cocina mediterránea · Precio medio {restaurante.precioMedio} €</span>
+            <a href={enlaces.reservar} target="_blank" rel="noopener noreferrer" className="text-oro-300 hover:text-oro">Reserva online en TheFork ↗</a>
+          </div>
+        </div>
+      </div>
+      <div className="wrap flex h-[var(--nav-h)] items-center justify-between gap-4">
         <Link href="/" className="group flex items-center gap-3" aria-label={`${restaurante.nombre}, ir al inicio`}>
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-granate/50 font-display text-lg italic text-granate transition group-hover:bg-granate group-hover:text-marfil">
             B·A
@@ -114,7 +125,7 @@ export default function Header() {
         id="menu-movil"
         ref={panelRef}
         hidden={!open}
-        className="h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-carbon/10 bg-marfil lg:hidden"
+        className="h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-t border-carbon/10 bg-marfil lg:hidden"
       >
         <nav aria-label="Navegación móvil" className="wrap flex flex-col py-6">
           {NAV.map((n, i) => (

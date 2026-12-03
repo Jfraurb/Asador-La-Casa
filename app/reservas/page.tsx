@@ -1,5 +1,6 @@
 import { JsonLd, PageHero } from "@/components/ui";
 import ReservaForm from "@/components/ReservaForm";
+import PasosReserva from "@/components/PasosReserva";
 import { enlaces, restaurante } from "@/lib/content";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -15,7 +16,7 @@ export default function ReservasPage() {
     <>
       <PageHero tono="granate" eyebrow="Reservas" title="Tu mesa te está esperando" intro="Elige cómo prefieres reservar. La forma más rápida es TheFork, con confirmación al momento." />
 
-      <section className="py-16 lg:py-24">
+      <section className="pb-6 pt-16 lg:pt-24">
         <div className="wrap grid gap-6 lg:grid-cols-3">
           <article className="reveal etiqueta flex flex-col rounded-sm p-8 lg:col-span-2 lg:p-10">
             <span className="label text-oro-700">Opción recomendada</span>
@@ -35,6 +36,12 @@ export default function ReservasPage() {
             <p className="mt-3 leading-relaxed text-marfil/75">Para grupos, celebraciones o si prefieres hablar con nosotros.</p>
             <a href={enlaces.tel} className="btn-oro mt-8 self-start">{r.telefono.visible}</a>
           </article>
+        </div>
+      </section>
+
+      <section className="pb-16 lg:pb-24" aria-label="Cómo reservar">
+        <div className="wrap">
+          <PasosReserva />
         </div>
       </section>
 
